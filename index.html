@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JZ Engineering | Powering Your Visions, Building Your Dream</title>
+    <style>
+        /* Premium Color Palette from Logo */
+        :root {
+            --primary-blue: #0b2240; /* Premium deep navy blue background */
+            --accent-gold: #cca43b;  /* Metallic gold accent */
+            --dark-text: #2d3748;
+            --light-bg: #f7fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Fixed Navigation Header */
+        header {
+            background-color: var(--primary-blue);
+            padding: 0.6rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gold);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .logo-text {
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero / Identity Section using your background.jpeg */
+        .hero {
+            background: linear-gradient(rgba(11, 34, 64, 0.88), rgba(11, 34, 64, 0.94)), url('background.jpeg') no-repeat center center/cover;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 55px;
+        }
+
+        .hero-logo {
+            height: 160px;
+            width: auto;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Global Sections layout */
+        section {
+            padding: 80px 12%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 10px auto 0 auto;
+        }
+
+        /* About & Overview */
+        #overview {
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        #overview p {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        /* Mission & Vision Styling */
+        #mission-vision {
+            background-color: var(--white);
+        }
+
+        .mv-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background-color: var(--light-bg);
+            padding: 35px 25px;
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .mv-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mv-card p {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+
+        /* What We Do grid list */
+        #services {
+            background-color: var(--light-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Project Track Record clean blocks */
+        .track-record {
+            background-color: var(--white);
+        }
+
+        .project-list {
+            max-width: 700px;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        .project-list li {
+            padding: 16px 22px;
+            background: var(--light-bg);
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .project-list span {
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            background-color: #edf2f7;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        /* Info Block Section Styling */
+        #info {
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .info-details {
+            font-size: 1.1rem;
+            color: #2d3748;
+        }
+
+        .info-details p {
+            margin-bottom: 10px;
+        }
+
+        /* Footer layout */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--accent-gold);
+        }
+
+        /* Mobile View Fixes */
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 1rem; }
+            nav { margin-top: 12px; }
+            nav a { margin: 0 8px; font-size: 0.8rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero-logo { height: 120px; }
+            section { padding: 50px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="JZ Logo" class="logo-img">
+            <div class="logo-text">JZ <span>ENGINEERING</span></div>
+        </div>
+        <nav>
+            <a href="#overview">About</a>
+            <a href="#mission-vision">Mission & Vision</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Track Record</a>
+            <a href="#info">Contact Info</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <img src="logo.png" alt="JZ Engineering Logo" class="hero-logo">
+        <h1>JZ ENGINEERING</h1>
+        <p>Powering Your Visions, Building Your Dream.</p>
+    </div>
+
+    <section id="overview">
+        <h2 class="section-title">Company Overview</h2>
+        <p>
+            JZ Engineering is a technical engineering contractor established in 2025 and based in Kota Kinabalu, Sabah. 
+            Built on a solid foundation of formal engineering education and close to four years of fast-paced, hands-on construction field experience, 
+            we serve as a dependable, highly aligned partner to main contractors. 
+        </p>
+        <p>
+            We ensure strict site compliance, accurate execution, and seamless progress matching your critical milestones through clear communication and proactive site coordination.
+        </p>
+    </section>
+
+    <section id="mission-vision">
+        <h2 class="section-title">Mission & Vision</h2>
+        <div class="mv-container">
+            <div class="mv-card">
+                <h3>Our Mission</h3>
+                <p>To deliver reliable and high-quality engineering and construction services through precision, discipline, and effective coordination, ensuring seamless project execution that meets client expectations and industry standards.</p>
+            </div>
+            <div class="mv-card">
+                <h3>Our Vision</h3>
+                <p>To be a trusted and respected engineering contractor recognised for professionalism, technical competence, and consistent project delivery across Malaysia's construction industry.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">What We Do</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Air Conditioning & Mechanical (ACMV)</h3>
+                <p>Expert installation, rigorous testing, commissioning, and preventive maintenance setups for residential and commercial spaces.</p>
+            </div>
+            <div class="service-card">
+                <h3>Fire Alarm, Electrical & ELV Works</h3>
+                <p>Comprehensive design, end-to-end wiring infrastructure, CCTV monitoring networks, card access control systems, and high-performance fibre data cabling solutions.</p>
+            </div>
+            <div class="service-card">
+                <h3>Aluminium Formwork Installation</h3>
+                <p>Expert setup and clean removal of aluminium wall panels for high-rise concrete structures, ensuring correct structural dimensions and perfect alignment.</p>
+            </div>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Tiling</h3>
+                <p>Installation of ceramic, porcelain, and vinyl tiles with a focus on level surfaces and clean alignment.</p>
+            </div>
+            <div class="service-card">
+                <h3>Skim Coat, Wall Erection & Plastering Works</h3>
+                <p>Construction of brick walls including erection and alignment, followed by plastering and skim coating to achieve smooth, even, and ready-to-finish wall surfaces.</p>
+            </div>
+            <div class="service-card">
+                <h3>Door Installation</h3>
+                <p>Complete installation services for residential and commercial units. We handle everything from frame setting to the final fitting of locks and handles, ensuring a perfect seal and smooth operation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="track-record">
+        <h2 class="section-title">Project Track Record</h2>
+        <ul class="project-list">
+            <li>ACMV System Installation <span>LikasVue</span></li>
+            <li>Skim Coating & Wall Finishing <span>Kayana Heights</span></li>
+            <li>Door Hardware & Fitting Installation <span>Sutera Bay</span></li>
+            <li>Aluminium Panel Formwork System <span>The Logg</span></li>
+        </ul>
+    </section>
+
+    <section id="info">
+        <h2 class="section-title">Company Contact</h2>
+        <div class="info-details">
+            <p><strong>Business Identity:</strong> JZ Engineering</p>
+            <p><strong>Operating Base:</strong> Kota Kinabalu, Sabah, Malaysia</p>
+            <p><strong>Contact No:</strong> 019-7947951 / 011-51682966</p>
+            <p><strong>Official Email:</strong> jzengineering07@gmail.com</p>
+            <p style="margin-top: 20px; color: #718096; font-size: 0.95rem;">Our team brings technical skill and site coordination to keep your engineering and renovation projects strictly on schedule.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JZ Engineering. All Rights Reserved. | Kota Kinabalu, Sabah</p>
+    </footer>
+
+</body>
+</html>
